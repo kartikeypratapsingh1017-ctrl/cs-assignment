@@ -1,0 +1,865 @@
+assignment 2
+  1
+#include <stdio.h>
+int main(){
+    int num, count = 0;
+
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    while(num != 0){
+        count++;
+        num = num / 10;
+    }
+
+    printf("Number of digits = %d", count);
+    return 0;
+}
+
+
+2
+#include <stdio.h>
+int main(){
+    int i;
+
+    for(i = 2; i <= 100; i = i + 2){
+        printf("%d ", i);
+    }
+
+    return 0;
+}
+
+3 
+#include <stdio.h>
+int main(){
+    int num, i;
+
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    for(i = 1; i <= 10; i++){
+        printf("%d x %d = %d\n", num, i, num * i);
+    }
+
+    return 0;
+}
+4
+#include <stdio.h>
+int main(){
+    char ch;
+
+    for(ch = 'a'; ch <= 'z'; ch++){
+        printf("%c ", ch);
+    }
+
+    return 0;
+}
+5
+#include <stdio.h>
+int main(){
+    int n, i, sum = 0;
+
+    printf("Enter n: ");
+    scanf("%d", &n);
+
+    for(i = 1; i <= n; i++){
+        if(i % 2 != 0){
+            sum = sum + i;
+        }
+    }
+
+    printf("Sum = %d", sum);
+    return 0;
+}
+6
+#include <stdio.h>
+int main(){
+    int num, first, last;
+
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    last = num % 10;
+
+    while(num >= 10){
+        num = num / 10;
+    }
+
+    first = num;
+
+    printf("First digit = %d\n", first);
+    printf("Last digit = %d", last);
+
+    return 0;
+}
+7
+#include <stdio.h>
+#include <math.h>
+int main(){
+    int num, first, last, digits = 0, temp, swapped, power;
+
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    temp = num;
+    last = num % 10;
+
+    while(temp >= 10){
+        temp = temp / 10;
+        digits++;
+    }
+
+    first = temp;
+    power = pow(10, digits);
+
+    swapped = last * power + (num % power) - last + first;
+
+    printf("Number after swapping = %d", swapped);
+    return 0;
+}
+8
+#include <stdio.h>
+int main(){
+    int num, digit, freq[10] = {0};
+
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    while(num != 0){
+        digit = num % 10;
+        freq[digit]++;
+        num = num / 10;
+    }
+
+    for(int i = 0; i < 10; i++){
+        if(freq[i] != 0){
+            printf("Digit %d occurs %d times\n", i, freq[i]);
+        }
+    }
+
+    return 0;
+}
+9
+#include <stdio.h>
+int main(){
+    int num, digit;
+
+    printf("Enter a single digit number (0-9): ");
+    scanf("%d", &num);
+
+    switch(num){
+        case 0: printf("Zero"); break;
+        case 1: printf("One"); break;
+        case 2: printf("Two"); break;
+        case 3: printf("Three"); break;
+        case 4: printf("Four"); break;
+        case 5: printf("Five"); break;
+        case 6: printf("Six"); break;
+        case 7: printf("Seven"); break;
+        case 8: printf("Eight"); break;
+        case 9: printf("Nine"); break;
+        default: printf("Invalid input");
+    }
+
+    return 0;
+}
+10
+#include <stdio.h>
+int main(){
+    int i;
+
+    for(i = 0; i <= 127; i++){
+        printf("ASCII value of %c = %d\n", i, i);
+    }
+
+    return 0;
+}
+
+
+assignment 3
+
+
+
+  1
+  #include <stdio.h>
+int main(){
+    int base, power, i;
+    float result = 1;
+
+    printf("Enter base and power: ");
+    scanf("%d %d", &base, &power);
+
+    for(i = 1; i <= power; i++){
+        result = result * base;}
+
+    printf("Result = %.2f", result);
+    return 0;
+}
+
+#include <stdio.h>
+int main(){
+    int a, b, i, lcm;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+
+    for(i = 1; i <= b; i++){
+        lcm = a * i;
+        if(lcm % b == 0){
+            printf("LCM = %d", lcm);
+            break;
+        }
+    }
+
+    return 0;
+}
+
+#include <stdio.h>
+int main(){
+    int num, i;
+
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    printf("Factors of %d are:\n", num);
+
+    for(i = 1; i <= num; i++){
+        if(num % i == 0){
+            printf("%d ", i);
+        }
+    }
+
+    return 0;
+}
+
+#include <stdio.h>
+int main(){
+    int a, b, i, hcf = 1;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+
+    for(i = 1; i <= a && i <= b; i++){
+        if(a % i == 0 && b % i == 0){
+            hcf = i;
+        }
+    }
+
+    printf("HCF = %d", hcf);
+    return 0;
+}
+
+#include <stdio.h>
+int main(){
+    int num, i;
+
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    printf("Prime factors are: ");
+
+    for(i = 2; i <= num; i++){
+        while(num % i == 0){
+            printf("%d ", i);
+            num = num / i;
+        }
+    }
+
+    return 0;
+}
+
+#include <stdio.h>
+int main(){
+    int num, temp, digit, i, fact, sum = 0;
+
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    temp = num;
+
+    while(temp > 0){
+        digit = temp % 10;
+        fact = 1;
+
+        for(i = 1; i <= digit; i++){
+            fact = fact * i;
+        }
+
+        sum = sum + fact;
+        temp = temp / 10;
+    }
+
+    if(sum == num){
+        printf("Strong number");
+    } else {
+        printf("Not a Strong number");
+    }
+
+    return 0;
+}
+
+#include <stdio.h>
+int main(){
+    int num, temp, digit, i, fact, sum = 0;
+
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    temp = num;
+
+    while(temp > 0){
+        digit = temp % 10;
+        fact = 1;
+
+        for(i = 1; i <= digit; i++){
+            fact = fact * i;
+        }
+
+        sum = sum + fact;
+        temp = temp / 10;
+    }
+
+    if(sum == num){
+        printf("Strong number");
+    } else {
+        printf("Not a Strong number");
+    }
+
+    return 0;
+}
+
+#include <stdio.h>
+int main(){
+    int n, num, temp, digit, i, fact, sum;
+
+    printf("Enter n: ");
+    scanf("%d", &n);
+
+    printf("Strong numbers between 1 and %d are:\n", n);
+
+    for(num = 1; num <= n; num++){
+        temp = num;
+        sum = 0;
+
+        while(temp > 0){
+            digit = temp % 10;
+            fact = 1;
+
+            for(i = 1; i <= digit; i++){
+                fact = fact * i;
+            }
+
+            sum = sum + fact;
+            temp = temp / 10;
+        }
+
+        if(sum == num){
+            printf("%d ", num);
+        }
+    }
+
+    return 0;
+}
+
+#include <stdio.h>
+int main(){
+    int week;
+
+    printf("Enter week number (1-7): ");
+    scanf("%d", &week);
+
+    switch(week){
+        case 1: printf("Monday"); break;
+        case 2: printf("Tuesday"); break;
+        case 3: printf("Wednesday"); break;
+        case 4: printf("Thursday"); break;
+        case 5: printf("Friday"); break;
+        case 6: printf("Saturday"); break;
+        case 7: printf("Sunday"); break;
+        default: printf("Invalid week number");
+    }
+
+    return 0;
+}
+
+#include <stdio.h>
+int main(){
+    int phy, chem, bio, math, comp;
+    float percentage;
+
+    printf("Enter marks of Physics, Chemistry, Biology, Mathematics and Computer: ");
+    scanf("%d %d %d %d %d", &phy, &chem, &bio, &math, &comp);
+
+    percentage = (phy + chem + bio + math + comp) / 5.0;
+
+    printf("Percentage = %.2f\n", percentage);
+
+    if(percentage >= 90){
+        printf("Grade A");
+    } else if(percentage >= 80){
+        printf("Grade B");
+    } else if(percentage >= 70){
+        printf("Grade C");
+    } else if(percentage >= 60){
+        printf("Grade D");
+    } else if(percentage >= 40){
+        printf("Grade E");
+    } else {
+        printf("Grade F");
+    }
+
+    return 0;
+}
+
+assignment 4 and 5 
+
+  fopen() – Used to open a file
+Syntax: FILE *fp = fopen("filename", "mode");
+
+fclose() – Used to close an opened file
+Syntax: fclose(fp);
+
+fprintf() – Used to write formatted data to a file
+Syntax: fprintf(fp, "format", variables);
+
+fscanf() – Used to read formatted data from a file
+Syntax: fscanf(fp, "format", &variables);
+
+fgetc() – Reads a single character from a file
+fputc() – Writes a single character to a file
+fgets() – Reads a string (line) from a file
+fputs() – Writes a string to a file
+
+struct student {
+    int roll;
+    char dept[50];
+    char course[50];
+    int year;
+};
+
+struct student s[450];
+
+#include <stdio.h>
+
+// Recursive function
+int sumRecursive(int n) {
+    if (n == 0)
+        return 0;
+    return (n % 10) + sumRecursive(n / 10);
+}
+
+// Non recursive function
+int sumIterative(int n) {
+    int sum = 0;
+
+    while (n > 0) {
+        sum += n % 10;
+        n = n / 10;
+    }
+
+    return sum;
+}
+
+int main() {
+    int num;
+
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    printf("Sum of digits (Recursive) = %d\n", sumRecursive(num));
+    printf("Sum of digits (Iterative) = %d\n", sumIterative(num));
+
+    return 0;
+}
+
+#include <stdio.h>
+
+int main() {
+    FILE *f1, *f2, *f3, *res;
+    int p, c, m;
+
+    f1 = fopen("Physics.txt", "r");
+    f2 = fopen("Chemistry.txt", "r");
+    f3 = fopen("Maths.txt", "r");
+    res = fopen("Result.txt", "w");
+
+    while(fscanf(f1,"%d",&p)!=EOF &&
+          fscanf(f2,"%d",&c)!=EOF &&
+          fscanf(f3,"%d",&m)!=EOF) {
+
+        float percent = (p+c+m)/3.0;
+        fprintf(res,"%.2f\n", percent);
+    }
+
+    fclose(f1); fclose(f2); fclose(f3); fclose(res);
+    return 0;
+}
+
+ #include <stdio.h>
+
+int cube(int n) {
+    return n * n * n;
+}
+
+int main() {
+    int num;
+    printf("Enter a number: ");
+    scanf("%d", &num);
+    printf("Cube = %d", cube(num));
+    return 0;
+}
+
+/*
+
+Recursion
+A function calls itself to solve a problem
+Uses function call stack
+Generally slower due to repeated function calls
+
+Iteration
+Uses loops (for, while) to repeat steps
+Stops when the loop condition becomes false
+Uses less memory
+
+*/
+
+
+#include <stdio.h>
+
+void binary(int n) {
+    if (n == 0)
+        return;
+
+    binary(n / 2);
+    printf("%d", n % 2);
+}
+
+int main() {
+    int num;
+
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    if (num == 0) {
+        printf("Binary = 0");
+    } else {
+        printf("Binary = ");
+        binary(num);
+    }
+
+    return 0;
+}
+
+
+#include <stdio.h>
+
+// Function to copy string
+void strCopy(char dest[], char src[]) {
+    int i = 0;
+    while (src[i] != '\0') {
+        dest[i] = src[i];
+        i++;
+    }
+    dest[i] = '\0';
+}
+
+int strLength(char str[]) {
+    int i = 0;
+    while (str[i] != '\0') {
+        i++;
+    }
+    return i;
+}
+
+int main() {
+    char str1[100], str2[100];
+
+    printf("Enter a string: ");
+    scanf("%s", str2);
+
+    strCopy(str1, str2);
+
+    int len = strLength(str2);
+
+    printf("Copied string: %s\n", str1);
+    printf("Length of string: %d\n", len);
+
+    return 0;
+}
+
+#include <stdio.h>
+
+void printEven(int start, int end) {
+    if (start > end) return;
+    if (start % 2 == 0)
+        printf("%d ", start);
+    printEven(start + 1, end);
+}
+
+int main() {
+    printEven(1, 20);
+    return 0;
+}
+
+#include <stdio.h>
+
+int power(int base, int exp) {
+    if (exp == 0)
+        return 1;
+    return base * power(base, exp - 1);
+}
+
+int main() {
+    int b, e;
+    scanf("%d %d", &b, &e);
+    printf("Result = %d", power(b, e));
+    return 0;
+}
+
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char s1[100] = "Hello ";
+    char s2[] = "World";
+    strcat(s1, s2);
+    printf("%s", s1);
+    return 0;
+}
+
+/*
+Structure:
+
+Each member has its own separate memory location
+Total size = sum of sizes of all members
+All members can store values at the same time
+Used when all data members are needed
+
+Union:
+All members share the same memory location
+Total size = size of the largest member
+Only one member can store a value at a time
+Used when only one data member is needed at a time
+
+*/
+
+struct student {
+    int id;
+    float marks;
+};
+
+union data {
+    int id;
+    float marks;
+};
+
+/*
+Structure:
+
+Each member has its own separate memory location
+Total size = sum of sizes of all members
+All members can store values at the same time
+Used when all data members are needed
+
+Union:
+All members share the same memory location
+Total size = size of the largest member
+Only one member can store a value at a time
+Used when only one data member is needed at a time
+
+*/
+
+struct student {
+    int id;
+    float marks;
+};
+
+union data {
+    int id;
+    float marks;
+};
+
+#include <stdio.h>
+
+int main() {
+    int arr[100], n;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter %d elements:\n", n);
+    for(int i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    for(int i = 0; i < n - 1; i++) {
+        if(i % 2 == 0) {
+            if(arr[i] > arr[i + 1]) {
+                int temp = arr[i];
+                arr[i] = arr[i + 1];
+                arr[i + 1] = temp;
+            }
+        } else {
+            if(arr[i] < arr[i + 1]) {
+                int temp = arr[i];
+                arr[i] = arr[i + 1];
+                arr[i + 1] = temp;
+            }
+        }
+    }
+
+    printf("Rearranged array:\n");
+    for(int i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+
+    return 0;
+}
+
+#include <stdio.h>
+
+int main() {
+    int arr[5] = {1,2,2,3,2};
+    int num = 2, count = 0;
+
+    for(int i=0;i<5;i++)
+        if(arr[i]==num)
+            count++;
+
+    printf("Count = %d", count);
+    return 0;
+}
+
+#include <stdio.h>
+
+int main() {
+    int arr[5] = {1,2,2,3,2};
+    int num = 2, count = 0;
+
+    for(int i=0;i<5;i++)
+        if(arr[i]==num)
+            count++;
+
+    printf("Count = %d", count);
+    return 0;
+}
+
+/*
+A structure variable can be passed to a function. When a structure is passed as an argument,
+its copy is passed to the function. This means any changes made inside the function do not affect
+the original structure variable.
+*/
+
+#include <stdio.h>
+
+struct student {
+    int id;
+    float marks;
+};
+
+void display(struct student s) {
+    printf("ID: %d\n", s.id);
+    printf("Marks: %.2f\n", s.marks);
+}
+
+int main() {
+    struct student s1;
+
+    printf("Enter ID and Marks: ");
+    scanf("%d %f", &s1.id, &s1.marks);
+
+    display(s1);
+
+    return 0;
+}
+
+#include <stdio.h>
+
+int main() {
+    int arr[] = {3,5,1,8,2};
+    int max = arr[0], min = arr[0];
+
+    for(int i=1;i<5;i++) {
+        if(arr[i]>max) max = arr[i];
+        if(arr[i]<min) min = arr[i];
+    }
+
+    printf("Max=%d Min=%d", max, min);
+    return 0;
+}
+
+#include <stdio.h>
+
+struct customer {
+    int acc;
+    char name[50];
+    float balance;
+};
+
+int main() {
+    struct customer c[150];
+    int n;
+
+    scanf("%d", &n);
+
+    for(int i=0;i<n;i++) {
+        scanf("%d %s %f", &c[i].acc, c[i].name, &c[i].balance);
+    }
+
+    for(int i=0;i<n;i++) {
+        if(c[i].balance < 100)
+            printf("%d %s\n", c[i].acc, c[i].name);
+    }
+
+    return 0;
+}
+
+#include <stdio.h>
+
+struct customer {
+    int acc;
+    char name[50];
+    float balance;
+};
+
+int main() {
+    struct customer c[150];
+    int n;
+
+    scanf("%d", &n);
+
+    for(int i=0;i<n;i++) {
+        scanf("%d %s %f", &c[i].acc, c[i].name, &c[i].balance);
+    }
+
+    for(int i=0;i<n;i++) {
+        if(c[i].balance < 100)
+            printf("%d %s\n", c[i].acc, c[i].name);
+    }
+
+    return 0;
+}
+
+#include <stdio.h>
+
+struct cricketer {
+    char name[50];
+    int age;
+    int matches;
+    float avgRuns;
+};
+
+struct cricketer c[20];
+
+#include <stdio.h>
+
+int main() {
+    int arr[5] = {1,2,3,4,5};
+    int *p = arr, sum = 0;
+
+    for(int i=0;i<5;i++)
+        sum += *(p+i);
+
+    printf("Sum = %d", sum);
+    return 0;
+}
